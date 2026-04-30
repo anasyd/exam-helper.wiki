@@ -15,13 +15,18 @@ Run the entire exam-helper stack on your own server using Coolify and Docker Com
 |---|---|
 | A server running [Coolify](https://coolify.io) | Any VPS — 1 vCPU / 1 GB RAM minimum |
 | A domain you control | Two subdomains needed: root + `api.` |
-| [MongoDB Atlas](https://cloud.mongodb.com) account | Free M0 tier is fine |
 | [Google Cloud](https://console.cloud.google.com) project | For Google OAuth — free |
 | [Resend](https://resend.com) account | Transactional email — free tier is 3,000 emails/month |
 
+> **MongoDB is bundled.** The Docker Compose file includes a MongoDB container — you do not need MongoDB Atlas. Atlas is only needed if you want a managed, externally hosted database instead of running MongoDB on your own server.
+
 ---
 
-## Step 1 — MongoDB Atlas
+## Step 1 — MongoDB (bundled or Atlas)
+
+Docker Compose includes a MongoDB container. **No external database is needed by default** — just run the compose file and MongoDB starts automatically alongside the app.
+
+If you prefer a managed database (e.g. for a multi-user deployment or to avoid managing storage yourself), you can use [MongoDB Atlas](https://cloud.mongodb.com) (free M0 tier):
 
 1. Create a free **M0** cluster at [cloud.mongodb.com](https://cloud.mongodb.com)
 2. Under **Database Access**, create a user with **Read and Write** permissions
@@ -30,6 +35,9 @@ Run the entire exam-helper stack on your own server using Coolify and Docker Com
    ```
    mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/?appName=Cluster0
    ```
+5. Set this as `MONGODB_URI` in your environment variables
+
+If using the bundled MongoDB container, leave `MONGODB_URI` unset — it is configured automatically.
 
 ---
 
